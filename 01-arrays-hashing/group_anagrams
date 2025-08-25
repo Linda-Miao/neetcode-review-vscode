@@ -1,0 +1,64 @@
+from collections import defaultdict
+from typing import List
+
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        result = defaultdict(list)
+        for s in strs:  # Fixed: strs not str
+            count = [0] * 26
+            for c in s:
+                count[ord(c) - ord('a')] += 1
+            result[tuple(count)].append(s)
+        return list(result.values())
+
+# main method to test it.
+if __name__ == "__main__":
+    solution = Solution()
+    strs = ["good", "cat", "tea", "me", "you"]  # Fixed: added quotes around 'tea'
+    print(f"input: {strs}")
+    print(f"output: {solution.groupAnagrams(strs)}")
+
+"""
+Group Anagrams(Medium)
+Given an array of strings strs, group the anagrams together. You can return the answer in any order.
+
+Example 1:
+Input: strs = ["eat","tea","tan","ate","nat","bat"]
+Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+Explanation:
+There is no string in strs that can be rearranged to form "bat".
+The strings "nat" and "tan" are anagrams as they can be rearranged to form each other.
+The strings "ate", "eat", and "tea" are anagrams as they can be rearranged to form each other.
+
+Logic explain: 
+1.
+Input: Array of strings
+Output: Groups of anagram strings together
+2.
+logic can be with three: 
+a. swap a same chacter in both group of string to make theyare same mean. 
+like: tan vs. nat => swap t and a spot in one of group string, then we see both tan or nat. 
+this will be O(n^2) for each group.
+b. sorting those group are equally via basic letter order a-z,
+"tan" → sort → "ant"
+"nat" → sort → "ant"  
+"eat" → sort → "aet"
+"tea" → sort → "aet"
+complexity: O(m × n log n) where:
+m = number of strings
+n log n = sorting each string
+Space: O(m × n)
+c. by apply hashmap and count viz a-z with 26 letters.
+like a-z => 1n- 1a - 1t...
+"tan" → {a:1, n:1, t:1}
+"nat" → {a:1, n:1, t:1}  ← Same pattern!
+complexity: O(m × n × 26)
+Space: O(m × n)
+key: when they have same letter and numbers we make those a group. 
+the time complexity: O(m*n*26):
+when m = input unmber of give string, 
+     n =average range of string
+     26 = number of characters
+count = key. 
+"""

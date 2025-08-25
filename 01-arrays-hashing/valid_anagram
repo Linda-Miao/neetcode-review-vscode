@@ -1,0 +1,61 @@
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool: 
+        # fast check if length are different, they can not be anagrams, return false
+        if len(s) != len(t):
+            return False
+        # create two empty dictionaries to count character frequencies
+        countS = {} # HashMap<Character, Integer> countS = new HashMap<>();
+        countT = {} # HashMap<Character, Integer> countT = new HashMap<>();
+
+        # loop through each character position in both strings
+        for i in range(len(s)): # for (int i = 0; i <s.length(); i++)
+            # count frequency of current character in string s
+            countS[s[i]] = 1 + countS.get(s[i], 0)
+            # count frequency of current character in string t  
+            countT[t[i]] = 1 + countT.get(t[i], 0)  # FIXED: both t[i]
+        
+        # compare both string frequencies
+        return countS == countT
+
+# main method, Entry point for testing - only runs when this file is executed directly
+if __name__ == "__main__":  # public static void main(String[] args)
+    
+    # Create an instance of the Solution class to call its methods
+    solution = Solution()  # Solution solution = new Solution();
+    
+    # Define test case 1: two strings with same characters in different order
+    test_s = "linda"
+    test_t = "lndai"  # Actually returns False - 'linda' has 'a' but 'lndai' has 'i'
+    
+    # Define test case 2: two strings with different characters  
+    test2_s = "good"
+    test2_t = "gooj"  # Returns False - 'd' != 'j'
+
+    # Print test results with formatted strings showing input and output
+    print(f"{test_s} and {test_t} -> {solution.isAnagram(test_s, test_t)}")      # System.out.println(test_s + " and " + test_t + " -> " + solution.isAnagram(test_s, test_t));
+    print(f"{test2_s} and {test2_t} -> {solution.isAnagram(test2_s, test2_t)}")  # System.out.println(test2_s + " and " + test2_t + " -> " + solution.isAnagram(test2_s, test2_t));
+
+
+
+'''
+Valid Anagram
+Given two strings s and t, return true if the two strings are anagrams of each other, otherwise return false.
+An anagram is a string that contains the exact same characters as another string, but the order of the characters can be different.
+
+Example 1:
+Input: s = "racecar", t = "carrace"
+Output: true
+
+Logic: 
+purpose: in the two list of characters to contain the same characters with same frequency no matter the order
+1. input: two string that s and t
+output: boolean true when s and t contain same characters with same frequency otherwise false
+
+2. logic stpes:
+i.g 
+s = "racecar", t = "carrace"
+a. create a map for both string to count frequency of each character
+b. hashmap s={r:2, a:2, c:2, e:1}
+c. hashmap t={c:2, a:2, r:2, e:1}
+d. compare both hashmap, if they are equal, return true else false.
+'''
